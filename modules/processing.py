@@ -17,7 +17,18 @@ class TargetToTorch(IterableProcessingDataset):
     def __iter__(self):
         for rec in self._src:
             features = rec[0] if type(rec) is tuple else rec
-            features[self.col_target] = torch.tensor(features[self.col_target]).unsqueeze(0)
+            target_value = features[self.col_target]
+            
+            # Use float32 type
+            if isinstance(target_value, (list, tuple)):
+                features[self.col_target] = torch.tensor(target_value, dtype=torch.float32)
+            elif isinstance(target_value, np.ndarray):
+                features[self.col_target] = torch.from_numpy(target_value).float()
+            elif isinstance(target_value, torch.Tensor):
+                features[self.col_target] = target_value.float()
+            else:
+                features[self.col_target] = torch.tensor([float(target_value)], dtype=torch.float32)
+            
             yield features
 
 

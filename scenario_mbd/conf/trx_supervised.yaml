@@ -18,12 +18,12 @@ data_module:
   train_data:
     _target_: ptls.frames.supervised.SeqToTargetIterableDataset
     target_col_name: targets
-    target_dtype: int
+    target_dtype: float
     data: ${dataset_unsupervised.train}
   valid_data:
     _target_: ptls.frames.supervised.SeqToTargetIterableDataset
     target_col_name: targets
-    target_dtype: int
+    target_dtype: float
     data: ${dataset_unsupervised.valid}
   train_batch_size: 512
   train_num_workers: 16
@@ -39,19 +39,19 @@ trainer:
 
 
 pl_module:
-  _target_: ptls.frames.supervised.SequenceToTarget
+  _target_: modules.custom_seq_to_target.SequenceToTargetWithTypeConversion
   metric_list:
     _target_: torchmetrics.AUROC
     task: multilabel
+    num_labels: 4
   loss: 
-    _target_: torch.nn.BCELoss
+    _target_: torch.nn.BCEWithLogitsLoss
   head: 
     _target_: torch.nn.Sequential
     _args_:
       - _target_: torch.nn.Linear
-        in_features: 64
+        in_features: 256
         out_features: 4
-      - _target_: torch.nn.Sigmoid
   seq_encoder:
     _target_: ptls.nn.RnnSeqEncoder
     trx_encoder:
