@@ -7,3 +7,5 @@ lightgbm==3.3.2
 xgboost==1.6.2
 matplotlib
 seaborn
+# Temporal Point Process library for TPP-based models
+git+https://github.com/ant-research/pretpp.git
