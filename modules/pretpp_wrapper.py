@@ -127,6 +127,12 @@ class PreTPPWrapper(pl.LightningModule):
         time_seqs = batch.payload[self.time_field]  # [batch_size, seq_len]
         type_seqs = batch.payload[self.type_field]  # [batch_size, seq_len]
         
+        # Ensure type_seqs are long integers (for embedding lookup)
+        type_seqs = type_seqs.long()
+        
+        # Ensure time_seqs are float
+        time_seqs = time_seqs.float()
+        
         # Scale time if needed (normalize to reasonable range)
         time_seqs = time_seqs * self.time_scale
         
@@ -134,6 +140,9 @@ class PreTPPWrapper(pl.LightningModule):
         time_delta_seqs = torch.zeros_like(time_seqs)
         time_delta_seqs[:, 1:] = time_seqs[:, 1:] - time_seqs[:, :-1]
         time_delta_seqs[:, 0] = 0.0  # First event has no previous event
+        
+        # Clamp negative deltas to zero (in case of non-sorted sequences)
+        time_delta_seqs = torch.clamp(time_delta_seqs, min=0.0)
         
         # Get sequence lengths and create masks
         seq_lens = batch.seq_lens  # [batch_size]
