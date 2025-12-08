@@ -7,3 +7,4 @@ lightgbm==3.3.2
 xgboost==1.6.2
 matplotlib
 seaborn
+easy-tpp @ git+https://github.com/ant-research/EasyTemporalPointProcess.git@main
