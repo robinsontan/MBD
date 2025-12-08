@@ -44,6 +44,7 @@ We use the following frameworks, which are installed along with the python depen
 - [pytorch-lightning](https://lightning.ai/)
 - [hydra](https://hydra.cc/docs/intro/)
 - [pytorch-lifestream](https://github.com/dllllb/pytorch-lifestream)
+- [pretpp](https://github.com/ant-research/pretpp) - Temporal Point Process library for TPP-based models
 
 ## Environment installation
 
