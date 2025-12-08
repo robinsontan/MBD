@@ -7,6 +7,7 @@ train:
     - scenario_mbd/data/trx/fold=3
     - scenario_mbd/data/trx/fold=4
   i_filters:
+    # Data quality filters: remove records with missing time fields
     - _target_: modules.processing.DeleteNan
       col_name: trx_event_time
     - _target_: modules.processing.DeleteNan

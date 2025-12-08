@@ -70,11 +70,22 @@ Configures inference pipeline:
 
 Bash script for easy execution following MBD conventions:
 ```bash
-export FOLD=4
+#!/bin/bash
+# Usage: Set FOLD variable or use default (0)
+export FOLD=${FOLD:-0}
 python ptls_train_inf_down_module.py \
     fold=${FOLD} \
     --config-dir scenario_mbd/conf \
     --config-name trx_pretpp_embed
+```
+
+Run with:
+```bash
+# Use default fold (0)
+sh scenario_mbd/scripts/trx_pretpp_embed.sh
+
+# Or specify a fold
+FOLD=2 sh scenario_mbd/scripts/trx_pretpp_embed.sh
 ```
 
 ## Usage
