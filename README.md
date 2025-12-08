@@ -96,5 +96,31 @@ For reproducability of experiments use PySpark ML.
 
 Experimnets for LLMs: https://github.com/morlov/mbd-paper-llm
 
+## Temporal Point Process (TPP) Integration
+
+This repository includes integration with EasyTPP (Temporal Point Process) models for learning event sequence representations. The implementation uses the Transformer Hawkes Process (THP) model.
+
+### Running PreTPP/THP experiments
+
+To run the TPP-based embedding method for transactions:
+
+```bash
+python ptls_train_inf_down_module.py \
+    --config-path scenario_mbd/conf \
+    --config-name trx_pretpp_embed \
+    fold=0 \
+    trainer.gpus=1
+```
+
+Key hyperparameters (can be overridden via command line):
+- `pl_module.num_types`: Number of event types (default: 58)
+- `pl_module.d_model`: Hidden dimension (default: 128)
+- `pl_module.n_heads`: Number of attention heads (default: 4)
+- `pl_module.n_layers`: Number of transformer layers (default: 4)
+- `pl_module.lr`: Learning rate (default: 0.001)
+- `data_module.train_batch_size`: Training batch size (default: 128)
+
+The trained embeddings will be saved in `scenario_mbd/data/trx_pretpp_embed_{fold}/` and can be used with downstream tasks and late fusion approaches.
+
 
 
