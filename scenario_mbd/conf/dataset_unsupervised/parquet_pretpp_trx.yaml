@@ -8,7 +8,7 @@ train:
     - scenario_mbd/data/trx/fold=4
   i_filters:
     - _target_: modules.processing.DeleteNan
-      col_name: geo_event_time
+      col_name: trx_event_time
     - _target_: modules.processing.DeleteNan
       col_name: dial_event_time
     - _target_: ptls.data_load.iterable_processing.SeqLenFilter
@@ -40,7 +40,7 @@ valid:
     - scenario_mbd/data/trx/fold=${fold}
   i_filters:
     - _target_: modules.processing.DeleteNan
-      col_name: geo_event_time
+      col_name: trx_event_time
     - _target_: modules.processing.DeleteNan
       col_name: dial_event_time
     - _target_: ptls.data_load.iterable_processing.SeqLenFilter
