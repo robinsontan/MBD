@@ -1,0 +1,61 @@
+fold: 0  # Default fold; override with fold=0,1,2,3,4 as needed
+defaults:
+  - _self_
+  - dataset_unsupervised/parquet_pretpp_trx
+  - inference/inference_pretpp_embed
+  - downstream/downstream
+
+seed_everything: 42
+logger_name: trx_pretpp_embed_${fold}
+model_path: scenario_mbd/models/${logger_name}.p
+embed_file_name: ${logger_name}
+
+# Data module configuration
+data_module:
+  _target_: ptls.frames.PtlsDataModule
+  train_data: ${dataset_unsupervised.train}
+  valid_data: ${dataset_unsupervised.valid}
+  train_batch_size: 128
+  train_num_workers: 8
+  valid_batch_size: 256
+  valid_num_workers: 8
+
+# Trainer configuration
+trainer:
+  gpus: 1
+  auto_select_gpus: false
+  max_epochs: 20
+  limit_val_batches: 2000
+  gradient_clip_val: 1.0
+  deterministic: true
+  checkpoints_every_n_val_epochs: 1
+  fast_dev_run: false
+  use_best_epoch: true
+
+# PreTPP Wrapper Model configuration
+pl_module:
+  _target_: modules.pretpp_wrapper.PreTPPWrapper
+  # Model architecture hyperparameters
+  num_types: 58  # Number of event types (matches event_type vocab size)
+  time_scale: 0.000001  # Scale factor for timestamps (to normalize large unix timestamps)
+  d_model: 128  # Hidden dimension size
+  n_heads: 4  # Number of attention heads
+  n_layers: 4  # Number of transformer layers
+  dropout: 0.1  # Dropout rate
+  
+  # Training hyperparameters
+  lr: 0.001  # Learning rate
+  weight_decay: 0.00001  # Weight decay for AdamW
+  lr_scheduler_step_size: 5  # Step size for StepLR scheduler
+  lr_scheduler_gamma: 0.5  # Gamma for StepLR scheduler
+  scheduler_type: 'step'  # 'step' or 'cosine'
+  
+  # Loss computation
+  loss_integral_samples: 20  # Number of Monte Carlo samples for integral approximation
+  
+  # Field mapping (maps MBD fields to TPP format)
+  time_field: 'trx_event_time'  # Field name for event timestamps
+  type_field: 'event_type'  # Field name for event types
+
+# Example run command:
+# python ptls_train_inf_down_module.py --config-path scenario_mbd/conf --config-name trx_pretpp_embed fold=0 trainer.gpus=1
