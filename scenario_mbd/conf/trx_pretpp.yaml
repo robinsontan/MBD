@@ -26,12 +26,8 @@ max_epochs: 15
 
 data_module:
   _target_: ptls.frames.PtlsDataModule
-  train_data:
-    _target_: ptls.data_load.datasets.MemoryMapDataset
-    data: ${dataset_unsupervised.train}
-  valid_data:
-    _target_: ptls.data_load.datasets.MemoryMapDataset
-    data: ${dataset_unsupervised.valid}
+  train_data: ${dataset_unsupervised.train}
+  valid_data: ${dataset_unsupervised.valid}
   train_batch_size: 256  # Lower batch size for TPP compared to TabBERT
   train_num_workers: 16
   valid_batch_size: 128
